@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dhruv's Dairy Farm</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6ef;color:#26352b;font-family:Arial,sans-serif}
+header{background:#244b36;color:white;padding:25px 18px;border-radius:0 0 24px 24px}
+header h2{margin:0 0 7px}
+header p{margin:0;color:#d8eadb}
+main{padding:15px;max-width:700px;margin:auto}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:white;padding:16px;border-radius:15px;box-shadow:0 2px 9px #0001;margin-bottom:12px}
+.card small{color:#718174}
+.number{font-size:25px;font-weight:bold;margin-top:8px}
+h3{margin:8px 0 14px}
+input,select,button{width:100%;padding:12px;margin:6px 0;border:1px solid #d5dfd4;border-radius:9px;font-size:15px}
+button{background:#286344;color:white;border:0;font-weight:bold}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:15px 0}
+nav button{font-size:13px;padding:12px 4px;background:#dce9dc;color:#244b36}
+nav button.active{background:#286344;color:white}
+.section{display:none}
+.section.active{display:block}
+.item{padding:11px 0;border-bottom:1px solid #eee;font-size:14px}
+.green{color:#237344}
+.red{color:#c33}
+footer{text-align:center;padding:20px;color:#788477;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h2>🐄 Dhruv's Dairy Farm</h2>
+<p>आपके डेयरी फार्म का अपना मैनेजर</p>
+<p id="today"></p>
+</header>
+<main>
+<div class="cards">
+<div class="card"><small>कुल गाय / भैंस</small><div class="number" id="animals">0</div></div>
+<div class="card"><small>आज का दूध (लीटर)</small><div class="number" id="milk">0</div></div>
+<div class="card"><small>आज की बिक्री</small><div class="number" id="sales">₹0</div></div>
+<div class="card"><small>आज का खर्च</small><div class="number" id="expense">₹0</div></div>
+</div>
+<div class="card">
+<small>आज का अनुमानित लाभ</small>
+<div class="number green" id="profit">₹0</div>
+</div>
+<nav>
+<button class="active" onclick="show('home',this)">🏠 होम</button>
+<button onclick="show('animal',this)">🐄 पशु</button>
+<button onclick="show('milkform',this)">🥛 दूध</button>
+<button onclick="show('sale',this)">💰 बिक्री</button>
+<button onclick="show('cost',this)">📒 खर्च</button>
+<button onclick="show('history',this)">📊 रिकॉर्ड</button>
+</nav>
+
+<div id="home" class="section active">
+<div class="card">
+<h3>नमस्ते ध्रुव! 👋</h3>
+अपने डेयरी फार्म का पूरा हिसाब यहाँ रखें।
+<p>सभी रिकॉर्ड इसी मोबाइल में सेव होंगे। इंटरनेट की जरूरत नहीं होगी।</p>
+</div>
+</div>
+
+<div id="animal" class="section">
+<div class="card">
+<h3>🐄 नया पशु जोड़ें</h3>
+<input id="aname" placeholder="पशु का नाम">
+<select id="atype"><option>गाय</option><option>भैंस</option></select>
+<input id="breed" placeholder="नस्ल">
+<input id="age" type="number" placeholder="उम्र (साल)">
+<button onclick="addAnimal()">पशु सेव करें</button>
+</div>
+<div class="card"><h3>पशुओं की सूची</h3><div id="animalList"></div></div>
+</div>
+
+<div id="milkform" class="section">
+<div class="card">
+<h3>🥛 दूध उत्पादन दर्ज करें</h3>
+<input id="mdate" type="date">
+<input id="mlitre" type="number" placeholder="दूध (लीटर)">
+<button onclick="addMilk()">दूध सेव करें</button>
+</div>
+</div>
+
+<div id="sale" class="section">
+<div class="card">
+<h3>💰 दूध बिक्री दर्ज करें</h3>
+<input id="sdate" type="date">
+<input id="slitre" type="number" placeholder="बेचा गया दूध (लीटर)">
+<input id="rate" type="number" placeholder="प्रति लीटर भाव ₹">
+<button onclick="addSale()">बिक्री सेव करें</button>
+</div>
+</div>
+
+<div id="cost" class="section">
+<div class="card">
+<h3>📒 खर्च दर्ज करें</h3>
+<input id="edate" type="date">
+<input id="edesc" placeholder="खर्च का विवरण (चारा, दवाई आदि)">
+<input id="amount" type="number" placeholder="रकम ₹">
+<button onclick="addExpense()">खर्च सेव करें</button>
+</div>
+</div>
+
+<div id="history" class="section">
+<div class="card"><h3>दूध का रिकॉर्ड</h3><div id="milkList"></div></div>
+<div class="card"><h3>बिक्री का रिकॉर्ड</h3><div id="saleList"></div></div>
+<div class="card"><h3>खर्च का रिकॉर्ड</h3><div id="expenseList"></div></div>
+<div class="card">
+<h3>डेटा बैकअप</h3>
+<button onclick="backup()">बैकअप डाउनलोड करें</button>
+</div>
+</div>
+</main>
+<footer>Dhruv's Dairy Farm © 2026</footer>
+
+<script>
+let data=JSON.parse(localStorage.getItem('dairyData')||'{"animals":[],"milk":[],"sales":[],"expenses":[]}');
+const today=new Date().toISOString().slice(0,10);
+document.getElementById('today').textContent='📅 '+today;
+['mdate','sdate','edate'].forEach(id=>document.getElementById(id).value=today);
+
+function save(){localStorage.setItem('dairyData',JSON.stringify(data));render()}
+function show(id,btn){
+document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+btn.classList.add('active');
+}
+function addAnimal(){
+let n=aname.value.trim();
+if(!n)return alert('पशु का नाम लिखें');
+data.animals.push({name:n,type:atype.value,breed:breed.value,age:age.value});
+aname.value='';breed.value='';age.value='';save();
+}
+function addMilk(){
+let q=Number(mlitre.value);
+if(q<=0)return alert('सही मात्रा लिखें');
+data.milk.push({date:mdate.value,litre:q});mlitre.value='';save();
+}
+function addSale(){
+let q=Number(slitre.value),r=Number(rate.value);
+if(q<=0||r<=0)return alert('सही मात्रा और भाव लिखें');
+data.sales.push({date:sdate.value,litre:q,amount:q*r});
+slitre.value='';rate.value='';save();
+}
+function addExpense(){
+let a=Number(amount.value);
+if(a<=0||!edesc.value.trim())return alert('विवरण और रकम भरें');
+data.expenses.push({date:edate.value,desc:edesc.value,amount:a});
+edesc.value='';amount.value='';save();
+}
+function list(id,arr,fn){
+document.getElementById(id).innerHTML=arr.length?arr.slice().reverse().map(fn).join(''):'अभी कोई रिकॉर्ड नहीं';
+}
+function render(){
+let sum=(arr,key)=>arr.filter(x=>x.date===today).reduce((s,x)=>s+x[key],0);
+document.getElementById('animals').textContent=data.animals.length;
+document.getElementById('milk').textContent=sum(data.milk,'litre');
+let s=sum(data.sales,'amount'),e=sum(data.expenses,'amount');
+document.getElementById('sales').textContent='₹'+s;
+document.getElementById('expense').textContent='₹'+e;
+document.getElementById('profit').textContent='₹'+(s-e);
+list('animalList',data.animals,x=>`<div class="item">🐄 ${x.name} — ${x.type} | ${x.breed||'नस्ल नहीं दी'}</div>`);
+list('milkList',data.milk,x=>`<div class="item">${x.date} — ${x.litre} लीटर</div>`);
+list('saleList',data.sales,x=>`<div class="item">${x.date} — ₹${x.amount}</div>`);
+list('expenseList',data.expenses,x=>`<div class="item">${x.date} — ${x.desc}: ₹${x.amount}</div>`);
+}
+function backup(){
+let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+let a=document.createElement('a');a.href=URL.createObjectURL(blob);
+a.download='dhruv-dairy-backup.json';a.click();
+URL.revokeObjectURL(a.href);
+}
+render();
+</script>
+</body>
+</html>
